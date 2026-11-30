@@ -12,7 +12,19 @@
       "templateId": "npqs-upload-docs--trader-form",
       "title": "Submitted Application",
       "projector": "FORM",
-      "dataKey": "submission"
+      "dataKey": "submission",
+      "visibleWhen": {
+        "states": [
+          "STARTING",
+          "STARTING_STEP",
+          "ADVANCING",
+          "PENDING_USER",
+          "QUEUED_EXTERNALLY",
+          "COMPLETED",
+          "ON_HOLD",
+          "CANCELLED"
+        ]
+      }
     },
     "review_form": {
       "templateId": "npqs-review-docs--officer-form",
@@ -81,6 +93,25 @@
           "QUEUED_EXTERNALLY"
         ]
       }
+    },
+    "send_failed_form": {
+      "templateId": "npqs-docs-review--send-failed-form",
+      "title": "Decision Not Sent",
+      "projector": "FORM",
+      "dataKey": "resend",
+      "visibleWhen": {
+        "states": [
+          "PENDING_RESEND"
+        ],
+        "requireClaim": "role:nppo_officer"
+      },
+      "handles": [
+        {
+          "command": "back",
+          "label": "Resubmit",
+          "element": "primary_action"
+        }
+      ]
     }
   },
   "states": {
@@ -88,6 +119,13 @@
       "actions": [
         {
           "command": "submit"
+        }
+      ]
+    },
+    "PENDING_RESEND": {
+      "actions": [
+        {
+          "command": "back"
         }
       ]
     }

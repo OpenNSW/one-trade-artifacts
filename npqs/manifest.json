@@ -109,6 +109,18 @@
       "path": "npqs_application_review/userinput_jsonform.json"
     },
     {
+      "id": "npqs-application-review--send-failed",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "npqs_application_review/send_failed.json"
+    },
+    {
+      "id": "npqs-application-review--send-failed-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "npqs_application_review/send_failed_jsonform.json"
+    },
+    {
       "id": "npqs_sample_draw",
       "kind": "workflow",
       "version": "",
@@ -899,6 +911,18 @@
       "kind": "generic_template",
       "version": "",
       "path": "npqs_docs_review/awaiting_review_markdown.json"
+    },
+    {
+      "id": "npqs-docs-review--send-failed",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "npqs_docs_review/send_failed.json"
+    },
+    {
+      "id": "npqs-docs-review--send-failed-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "npqs_docs_review/send_failed_jsonform.json"
     },
     {
       "id": "npqs_certificate_issue",

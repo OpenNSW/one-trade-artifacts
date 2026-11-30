@@ -1,0 +1,27 @@
+{
+  "id": "npqs-application-review--send-failed-form",
+  "title": "Decision Not Sent",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "reason": {
+        "type": "string",
+        "title": "Reason",
+        "readOnly": true
+      }
+    }
+  },
+  "uiSchema": {
+    "type": "VerticalLayout",
+    "elements": [
+      {
+        "type": "Label",
+        "text": "Your decision was not sent to TNSW, so the trader has not received it. If it fails repeatedly, report the reason to your system administrator."
+      },
+      {
+        "type": "Control",
+        "scope": "#/properties/reason"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "npqs-application-review--send-failed",
+  "task_type": "USER_INPUT",
+  "output_namespace": "resend",
+  "plugin_properties": {
+    "user_jsonforms_id": "npqs-application-review--send-failed-form",
+    "status_override": "PENDING_RESEND"
+  },
+  "extensions": [
+    {
+      "id": "authz",
+      "phase": "PRE_RESUME",
+      "properties": {
+        "PENDING_RESEND": {
+          "back": [
+            "nppo_officer",
+            "nppo_inspector",
+            "nppo_assistant"
+          ]
+        }
+      }
+    },
+    {
+      "id": "payload_schema",
+      "phase": "PRE_RESUME",
+      "properties": { "form": "npqs-application-review--send-failed-form" }
+    }
+  ]
+}

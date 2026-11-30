@@ -29,6 +29,22 @@
         "taskId": "taskId",
         "reviewform.docs_review_outcome": "payload.command",
         "reviewform": "payload.payload"
+      },
+      "output_mapping": {
+        "notifyresult.error": "notify_error"
+      }
+    },
+    {
+      "id": "notify_gateway",
+      "type": "GATEWAY",
+      "gateway_type": "EXCLUSIVE_SPLIT"
+    },
+    {
+      "id": "send_failed",
+      "type": "TASK",
+      "task_template_id": "npqs-docs-review--send-failed",
+      "input_mapping": {
+        "notify_error": "resend.reason"
       }
     },
     {
@@ -50,7 +66,24 @@
     {
       "id": "e3",
       "source_id": "api_call",
-      "target_id": "end"
+      "target_id": "notify_gateway"
+    },
+    {
+      "id": "e_sent",
+      "source_id": "notify_gateway",
+      "target_id": "end",
+      "condition": "notify_error == ''"
+    },
+    {
+      "id": "e_send_failed",
+      "source_id": "notify_gateway",
+      "target_id": "send_failed",
+      "condition": "notify_error != ''"
+    },
+    {
+      "id": "e_back_to_review",
+      "source_id": "send_failed",
+      "target_id": "userform"
     }
   ]
 }
