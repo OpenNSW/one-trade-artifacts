@@ -723,7 +723,7 @@
           "import_cusdec_xml": {
             "type": "object",
             "title": "Import CusDec XML",
-            "description": "Upload the ASYCUDA CusDec XML to fill this declaration automatically, including declaration items. Also accepts a file from Download CusDec XML, which carries every field of this form except the scanned documents. From an ASYCUDA file, exporter name and address, consignee address and country, remittance, commercial description line 2 and supporting document references still need manual entry. Values can be corrected afterwards.",
+            "description": "Upload the ASYCUDA CusDec XML to fill this declaration automatically, including declaration items. Also accepts a file from Download CusDec XML, which carries every field of this form except the scanned documents and UOM & Qty. 2 and 3. From an ASYCUDA file, exporter name and address, consignee address and country, remittance, commercial description line 2 and supporting document references still need manual entry. Values can be corrected afterwards.",
             "x-xml": {
               "accept": ".xml,text/xml,application/xml",
               "maxSize": 5242880,
@@ -1056,6 +1056,26 @@
                       "as": "number"
                     },
                     {
+                      "from": "Tarification.Supplementary_unit.1.Suppplementary_unit_code",
+                      "to": "tarification.supplementaryUnit1.code",
+                      "as": "string"
+                    },
+                    {
+                      "from": "Tarification.Supplementary_unit.1.Suppplementary_unit_quantity",
+                      "to": "tarification.supplementaryUnit1.quantity",
+                      "as": "number"
+                    },
+                    {
+                      "from": "Tarification.Supplementary_unit.2.Suppplementary_unit_code",
+                      "to": "tarification.supplementaryUnit2.code",
+                      "as": "string"
+                    },
+                    {
+                      "from": "Tarification.Supplementary_unit.2.Suppplementary_unit_quantity",
+                      "to": "tarification.supplementaryUnit2.quantity",
+                      "as": "number"
+                    },
+                    {
                       "from": "Goods_description.Country_of_origin_code",
                       "to": "goodsDescription.originCountryCode",
                       "as": "string"
@@ -1129,7 +1149,7 @@
           "export_cusdec_xml": {
             "type": "object",
             "title": "Download CusDec XML",
-            "description": "Download this declaration as XML, including the fields entered by hand, to import it again later.",
+            "description": "Download this declaration as XML, including the fields entered by hand, to import it again later. UOM & Qty. 2 and 3 are not included.",
             "x-xml-export": {
               "rootElement": "ASYCUDA",
               "declaration": {
@@ -2583,6 +2603,46 @@
                         "code",
                         "quantity"
                       ]
+                    },
+                    "supplementaryUnit1": {
+                      "type": "object",
+                      "title": "48b. UOM & Qty. 2 ( Box 41 )",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "title": "Unit Code",
+                          "example": "LTR"
+                        },
+                        "quantity": {
+                          "type": "number",
+                          "title": "Quantity",
+                          "example": 100
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "quantity"
+                      ]
+                    },
+                    "supplementaryUnit2": {
+                      "type": "object",
+                      "title": "48c. UOM & Qty. 3 ( Box 41 )",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "title": "Unit Code",
+                          "example": "NMB"
+                        },
+                        "quantity": {
+                          "type": "number",
+                          "title": "Quantity",
+                          "example": 12000
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "quantity"
+                      ]
                     }
                   },
                   "required": [
@@ -2590,7 +2650,17 @@
                     "extendedProcedureCode",
                     "nationalProcedureCode",
                     "supplementaryUnit"
-                  ]
+                  ],
+                  "if": {
+                    "required": [
+                      "supplementaryUnit2"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "supplementaryUnit1"
+                    ]
+                  }
                 },
                 "goodsDescription": {
                   "type": "object",
@@ -3378,6 +3448,44 @@
                               {
                                 "type": "Control",
                                 "scope": "#/properties/tarification/properties/supplementaryUnit/properties/quantity"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "Group",
+                        "label": "48b. UOM & Qty. 2 ( Box 41 )",
+                        "elements": [
+                          {
+                            "type": "HorizontalLayout",
+                            "elements": [
+                              {
+                                "type": "Control",
+                                "scope": "#/properties/tarification/properties/supplementaryUnit1/properties/code"
+                              },
+                              {
+                                "type": "Control",
+                                "scope": "#/properties/tarification/properties/supplementaryUnit1/properties/quantity"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "Group",
+                        "label": "48c. UOM & Qty. 3 ( Box 41 )",
+                        "elements": [
+                          {
+                            "type": "HorizontalLayout",
+                            "elements": [
+                              {
+                                "type": "Control",
+                                "scope": "#/properties/tarification/properties/supplementaryUnit2/properties/code"
+                              },
+                              {
+                                "type": "Control",
+                                "scope": "#/properties/tarification/properties/supplementaryUnit2/properties/quantity"
                               }
                             ]
                           }
