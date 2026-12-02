@@ -140,6 +140,38 @@ manifest goes there too.
 - `generic_template` — a JSONForms schema+uiSchema (`*_jsonform.json`), a markdown
   template, or a `render.json` UI layout (sections, `visibleWhen` states, action
   `handles`).
+- `static_data` — a `*.data.json` file, `{"data": [{"const": "LK", "title": "Sri Lanka"}]}`,
+  that a form field with `"x-search": {"service": "static-data", "params": {"id": "<id>"}}`
+  takes its options from (`schemas/staticdata.schema.json` checks the file). The field
+  names the list by id alone; `params.version` is ignored (see the lookup below).
+  - `const` is the stored value and `title` the label; both are required. A row may carry
+    other keys, each a string, number or boolean under a name of letters, digits and
+    underscores, but not `id` or `name`. `parents` is the list `x-search.dependsOn`
+    filters on. Every row of a file has exactly the keys of its first row; files can
+    differ from each other, but one file never mixes key sets
+    (`.github/scripts/check_static_data_rows.py` fails CI on a row that differs).
+  - `displayTemplate` fills `{const}`, `{title}` and `{key}` for any other key of the
+    row. `{id}` and `{name}` are legacy names for `const` and `title`: they keep working,
+    because deployed forms use them, but new fields use `{const}` and `{title}`.
+  - `params.searchKeys` lists up to 10 row keys a typed search matches, in priority order
+    (default `["title", "const"]`).
+  - Lookup, as of nsw-srilanka v1.2.0: nsw-srilanka loads the list as the task's manifest
+    version lists it, taking the id's row without a version if the manifest has one,
+    otherwise its highest version (`"2"` before `"10"`, compared as numbers). Content under
+    an existing `(id, version)` never changes, so a richer list is a new data file listed
+    at a new version in the next bundle manifest. Every field that names that id, on a task
+    started on that manifest, loads it, so the new file must keep every row and every key
+    those fields use. A field cannot opt in on its own, and a case already open stays on
+    the older manifest, which still lists the old file.
+  - A field may use `{const}`, `{title}`, an extra key or `searchKeys` only once the
+    deployed trader-app and nsw-srilanka support them. An older API returns only `const`,
+    `title` and `parents` after a typed search, so an extra key would show as the literal
+    `{key}`. Release nsw-srilanka first and name it in the release's `nsw_srilanka` input;
+    this repo can't check that.
+  - `.github/scripts/check_static_data_fields.py` checks every such field against the
+    file its manifest serves for the id, as above: a template key or `searchKeys` entry
+    no row has fails CI, and so does a bad `searchKeys` list. `{id}` / `{name}` and a
+    `params.version`, which is ignored, are warnings.
 
 ### File fields (`render.json` `files`)
 
@@ -271,7 +303,21 @@ See `tnsw/fcau/3-2-warehouse_inspection/workflow.json` or
   assessment, lab fee payment review, lab test, warehouse scheduling review, warehouse
   inspection, post-warehouse lab fee review, post-warehouse lab test, payment receipt
   review, payment confirmation and certificate issue tasks, which `director` and
-  `assistant_director` may only view. The check's `NAMES` lists each agency's roles.
+  `assistant_director` may only view. CDA has ten Process 1 staff roles from its
+  access matrix, granted per task in `cda/1-export-coconut-certificate-registration/`:
+  `application_reviewer`, `application_reviewer_in_lieu`, `payment_officer`,
+  `technical_support_officer`, `certificate_authorizer`, `certificate_authorizer_in_lieu`
+  and `processing_senior_officer` act on the application verification, payment receipt,
+  payment confirmation, review result and lot adjustment tasks, which
+  `marketing_senior_officer`, `asycuda_officer` and `asycuda_officer_in_lieu` may only
+  view; those three act on the ASYCUDA green check, which `technical_support_officer`,
+  `certificate_authorizer`, `certificate_authorizer_in_lieu`,
+  `processing_senior_officer` and `application_reviewer_in_lieu` may only view. An
+  `_in_lieu` role is an officer standing in for the role it is named after, with its own
+  grants so CDA can limit it separately. `officer`, the CDA Officer who
+  worked every task before these roles, still acts on all of them and is listed first in
+  their `read.roles`, and keeps the other CDA processes' tasks. The check's `NAMES`
+  lists each agency's roles.
   `.github/scripts/check_agency_authz.py` works each step's rule out from the artifacts
   and fails CI on any difference.
 
@@ -283,7 +329,10 @@ See `tnsw/fcau/3-2-warehouse_inspection/workflow.json` or
   (`requireClaim` names one role). A second copy of the form, without the button,
   shows what was submitted in every other state. A `requireClaim` naming a role the
   catalog lacks fails the task view, so name only roles in the task's `read.roles`
-  (see `npqs/npqs_certificate_issue/render.json`).
+  (see `npqs/npqs_certificate_issue/render.json`). When several roles act, the render
+  has one copy of the form with the button per acting role, `review_form_<role>`, each
+  with that role's `requireClaim` (see
+  `cda/1-export-coconut-certificate-registration/cda_officer_verification/render.json`).
 - A step a person fills in a form on lists a `payload_schema` extension
   (`{"id": "payload_schema", "phase": "PRE_RESUME", "properties": {"form": "<form id>"}}`),
   so the server checks the submission against that form's schema. `form` must be the form

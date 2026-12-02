@@ -21,11 +21,17 @@
       "projector": "MARKDOWN",
       "dataKey": "submission"
     },
-    "review_form": {
+    "review_form_officer": {
       "templateId": "cda-payment--confirm-form",
       "title": "Officer Review",
       "projector": "FORM",
       "dataKey": "reviewform",
+      "visibleWhen": {
+        "states": [
+          "PENDING_USER"
+        ],
+        "requireClaim": "role:officer"
+      },
       "handles": [
         {
           "command": "submit",
@@ -33,6 +39,23 @@
           "element": "primary_action"
         }
       ]
+    },
+    "review_result": {
+      "templateId": "cda-payment--confirm-form",
+      "title": "Officer Review",
+      "projector": "FORM",
+      "dataKey": "reviewform",
+      "visibleWhen": {
+        "states": [
+          "STARTING",
+          "STARTING_STEP",
+          "ADVANCING",
+          "QUEUED_EXTERNALLY",
+          "COMPLETED",
+          "ON_HOLD",
+          "CANCELLED"
+        ]
+      }
     },
     "status_message": {
       "templateId": "cda-payment-confirm--submission-view",
@@ -62,7 +85,7 @@
     "review": [
       "previous_review",
       "payment_details",
-      "review_form",
+      "review_form_officer",
       "status_message",
       "awaiting_resubmission"
     ]
