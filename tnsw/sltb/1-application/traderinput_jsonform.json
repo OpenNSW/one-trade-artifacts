@@ -2620,7 +2620,23 @@
                         }
                       },
                       "if": {
-                        "minProperties": 1
+                        "anyOf": [
+                          {
+                            "required": [
+                              "code"
+                            ],
+                            "properties": {
+                              "code": {
+                                "minLength": 1
+                              }
+                            }
+                          },
+                          {
+                            "required": [
+                              "quantity"
+                            ]
+                          }
+                        ]
                       },
                       "then": {
                         "required": [
@@ -2645,7 +2661,23 @@
                         }
                       },
                       "if": {
-                        "minProperties": 1
+                        "anyOf": [
+                          {
+                            "required": [
+                              "code"
+                            ],
+                            "properties": {
+                              "code": {
+                                "minLength": 1
+                              }
+                            }
+                          },
+                          {
+                            "required": [
+                              "quantity"
+                            ]
+                          }
+                        ]
                       },
                       "then": {
                         "required": [
@@ -2667,7 +2699,23 @@
                     ],
                     "properties": {
                       "supplementaryUnit2": {
-                        "minProperties": 1
+                        "anyOf": [
+                          {
+                            "required": [
+                              "code"
+                            ],
+                            "properties": {
+                              "code": {
+                                "minLength": 1
+                              }
+                            }
+                          },
+                          {
+                            "required": [
+                              "quantity"
+                            ]
+                          }
+                        ]
                       }
                     }
                   },
