@@ -661,12 +661,6 @@
       "path": "1-export-coconut-certificate-registration/cda_payment_confirm/render.json"
     },
     {
-      "id": "cda-payment-confirm--awaiting-review",
-      "kind": "generic_template",
-      "version": "",
-      "path": "1-export-coconut-certificate-registration/cda_payment_confirm/awaiting_review_markdown.json"
-    },
-    {
       "id": "cda-payment-confirm--notify-decision",
       "kind": "subtask_template",
       "version": "",

@@ -6,7 +6,6 @@
   "claimable": true,
   "read": {
     "roles": [
-      "officer",
       "marketing_senior_officer",
       "asycuda_officer",
       "asycuda_officer_in_lieu",
