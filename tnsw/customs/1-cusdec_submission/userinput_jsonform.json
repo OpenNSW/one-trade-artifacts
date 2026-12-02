@@ -1869,10 +1869,15 @@
                       "example": 100
                     }
                   },
-                  "required": [
-                    "code",
-                    "quantity"
-                  ]
+                  "if": {
+                    "minProperties": 1
+                  },
+                  "then": {
+                    "required": [
+                      "code",
+                      "quantity"
+                    ]
+                  }
                 },
                 "supplementaryUnit2": {
                   "type": "object",
@@ -1889,10 +1894,15 @@
                       "example": 12000
                     }
                   },
-                  "required": [
-                    "code",
-                    "quantity"
-                  ]
+                  "if": {
+                    "minProperties": 1
+                  },
+                  "then": {
+                    "required": [
+                      "code",
+                      "quantity"
+                    ]
+                  }
                 }
               },
               "required": [
@@ -1904,12 +1914,25 @@
               "if": {
                 "required": [
                   "supplementaryUnit2"
-                ]
+                ],
+                "properties": {
+                  "supplementaryUnit2": {
+                    "minProperties": 1
+                  }
+                }
               },
               "then": {
                 "required": [
                   "supplementaryUnit1"
-                ]
+                ],
+                "properties": {
+                  "supplementaryUnit1": {
+                    "required": [
+                      "code",
+                      "quantity"
+                    ]
+                  }
+                }
               }
             },
             "goodsDescription": {
@@ -2580,11 +2603,31 @@
                         "elements": [
                           {
                             "type": "Control",
-                            "scope": "#/properties/tarification/properties/supplementaryUnit2/properties/code"
+                            "scope": "#/properties/tarification/properties/supplementaryUnit2/properties/code",
+                            "rule": {
+                              "effect": "ENABLE",
+                              "condition": {
+                                "scope": "#/properties/tarification/properties/supplementaryUnit1/properties/code",
+                                "schema": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              }
+                            }
                           },
                           {
                             "type": "Control",
-                            "scope": "#/properties/tarification/properties/supplementaryUnit2/properties/quantity"
+                            "scope": "#/properties/tarification/properties/supplementaryUnit2/properties/quantity",
+                            "rule": {
+                              "effect": "ENABLE",
+                              "condition": {
+                                "scope": "#/properties/tarification/properties/supplementaryUnit1/properties/code",
+                                "schema": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              }
+                            }
                           }
                         ]
                       }
