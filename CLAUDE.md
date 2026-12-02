@@ -293,13 +293,18 @@ See `tnsw/fcau/3-2-warehouse_inspection/workflow.json` or
   Each task's `task_template` carries `"read": {"roles": [...]}`, an ordered precedence
   list (`["trader", "cha"]` in `tnsw/`, `["officer"]` in an agency) that includes every
   role its steps let act, plus any role that may only view it. The names are the
-  catalogs' (`configs/catalog.example.json` and `configs/agency/<agency>/catalog.json`
-  in nsw-srilanka). NPQS also has `nppo_officer`, `nppo_inspector` and
+  catalogs' (`catalog.roles` in nsw-srilanka's `configs/config.yaml` and
+  `configs/agency/<agency>/config.yaml`). NPQS also has `nppo_officer`, `nppo_inspector` and
   `nppo_assistant`, granted per task. A task an NPPO role acts on names only NPPO
   roles; `officer` stays where it is the only role that acts: the tasks no NPPO role is
   granted, and the treatment issue and request review tasks, which `nppo_officer` and
-  `nppo_inspector` may only view. CDA has ten Process 1 staff roles from its access
-  matrix, granted per task in `cda/1-export-coconut-certificate-registration/`:
+  `nppo_inspector` may only view. FCAU has three staff roles from its access matrix:
+  `food_drugs_inspector` acts on the application review, sample collection, visual
+  assessment, lab fee payment review, lab test, warehouse scheduling review, warehouse
+  inspection, post-warehouse lab fee review, post-warehouse lab test, payment receipt
+  review, payment confirmation and certificate issue tasks, which `director` and
+  `assistant_director` may only view. CDA has ten Process 1 staff roles from its
+  access matrix, granted per task in `cda/1-export-coconut-certificate-registration/`:
   `application_reviewer`, `application_reviewer_in_lieu`, `payment_officer`,
   `technical_support_officer`, `certificate_authorizer`, `certificate_authorizer_in_lieu`
   and `processing_senior_officer` act on the application verification, payment receipt,
