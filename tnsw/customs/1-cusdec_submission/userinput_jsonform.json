@@ -1889,6 +1889,11 @@
                     ]
                   },
                   "then": {
+                    "properties": {
+                      "code": {
+                        "minLength": 1
+                      }
+                    },
                     "required": [
                       "code",
                       "quantity"
@@ -1930,6 +1935,11 @@
                     ]
                   },
                   "then": {
+                    "properties": {
+                      "code": {
+                        "minLength": 1
+                      }
+                    },
                     "required": [
                       "code",
                       "quantity"
