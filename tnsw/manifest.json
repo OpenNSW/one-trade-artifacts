@@ -331,6 +331,12 @@
       "path": "npqs/static-data/weight_units.data.json"
     },
     {
+      "id": "npqs-apply-phyto-cert--package-types",
+      "kind": "static_data",
+      "version": "1",
+      "path": "npqs/static-data/package_types.data.json"
+    },
+    {
       "id": "npqs-apply-phyto-cert--status-awaiting",
       "kind": "generic_template",
       "version": "",
