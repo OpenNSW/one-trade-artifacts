@@ -516,49 +516,16 @@
             "commodity_plant_part": {
               "type": "object",
               "title": "Product Description",
+              "x-search": {
+                "service": "static-data",
+                "mode": "large-searchable-list",
+                "displayTemplate": "{title}",
+                "params": {
+                  "id": "npqs-apply-phyto-cert--plant-parts"
+                }
+              },
               "properties": {
-                "value": {
-                  "type": "string",
-                  "oneOf": [
-                    { "const": "1", "title": "Bark" },
-                    { "const": "2", "title": "Barrel" },
-                    { "const": "3", "title": "Branches" },
-                    { "const": "4", "title": "Buds" },
-                    { "const": "5", "title": "Budwood" },
-                    { "const": "6", "title": "Bulbs" },
-                    { "const": "7", "title": "Cinnamon quill" },
-                    { "const": "8", "title": "Corms" },
-                    { "const": "9", "title": "Curry Sauce" },
-                    { "const": "10", "title": "Cuttings" },
-                    { "const": "11", "title": "Firewood" },
-                    { "const": "12", "title": "Flowers" },
-                    { "const": "13", "title": "Foliage" },
-                    { "const": "14", "title": "Fruits" },
-                    { "const": "15", "title": "Grain" },
-                    { "const": "16", "title": "Husk" },
-                    { "const": "17", "title": "Kernel" },
-                    { "const": "18", "title": "Leaves" },
-                    { "const": "19", "title": "Mid rib" },
-                    { "const": "20", "title": "Milk" },
-                    { "const": "21", "title": "Minitubers" },
-                    { "const": "22", "title": "Not Appilicable" },
-                    { "const": "23", "title": "Nut" },
-                    { "const": "24", "title": "Peat" },
-                    { "const": "25", "title": "Plantlets" },
-                    { "const": "26", "title": "Plants" },
-                    { "const": "27", "title": "Pod" },
-                    { "const": "28", "title": "Pollen" },
-                    { "const": "29", "title": "Rhizomes" },
-                    { "const": "30", "title": "Seeds" },
-                    { "const": "31", "title": "Shell" },
-                    { "const": "32", "title": "Stem" },
-                    { "const": "33", "title": "Stolons" },
-                    { "const": "34", "title": "Tubers" },
-                    { "const": "35", "title": "Vegetables" },
-                    { "const": "36", "title": "Wood" },
-                    { "const": "37", "title": "Wood packaging material" }
-                  ]
-                },
+                "value": { "type": "string", "minLength": 1 },
                 "label": { "type": "string" }
               },
               "required": ["value"]

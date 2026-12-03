@@ -319,6 +319,12 @@
       "path": "npqs/static-data/scientific_names.data.json"
     },
     {
+      "id": "npqs-apply-phyto-cert--plant-parts",
+      "kind": "static_data",
+      "version": "1",
+      "path": "npqs/static-data/plant_parts.data.json"
+    },
+    {
       "id": "npqs-apply-phyto-cert--status-awaiting",
       "kind": "generic_template",
       "version": "",
