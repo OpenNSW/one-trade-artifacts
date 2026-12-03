@@ -1591,6 +1591,12 @@
       "path": "fcau/2-payment_app_fee/select_method_jsonform.json"
     },
     {
+      "id": "fcau-pay-app-fee--change-method-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "fcau/2-payment_app_fee/change_method_jsonform.json"
+    },
+    {
       "id": "fcau-pay-app-fee--success-message",
       "kind": "generic_template",
       "version": "",
