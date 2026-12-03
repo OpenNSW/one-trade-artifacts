@@ -583,6 +583,12 @@
       "path": "npqs/5-2-treatment_payment/select_method_jsonform.json"
     },
     {
+      "id": "npqs-pay-for-treatment--change-method-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "npqs/5-2-treatment_payment/change_method_jsonform.json"
+    },
+    {
       "id": "npqs-pay-for-treatment--success-message",
       "kind": "generic_template",
       "version": "",
@@ -689,6 +695,12 @@
       "kind": "generic_template",
       "version": "",
       "path": "npqs/7-payment/select_method_jsonform.json"
+    },
+    {
+      "id": "npqs-pay-certificate-fee--change-method-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "npqs/7-payment/change_method_jsonform.json"
     },
     {
       "id": "npqs-pay-certificate-fee--success-message",
@@ -1121,6 +1133,12 @@
       "kind": "generic_template",
       "version": "",
       "path": "npqs/18f-certificate_replacement_payment/select_method_jsonform.json"
+    },
+    {
+      "id": "npqs-pay-replacement-fee--change-method-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "npqs/18f-certificate_replacement_payment/change_method_jsonform.json"
     },
     {
       "id": "npqs-pay-replacement-fee--success-message",
