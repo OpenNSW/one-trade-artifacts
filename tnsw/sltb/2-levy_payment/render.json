@@ -10,7 +10,7 @@
   "sections": {
     "payment_failed": {
       "templateId": "sltb-pay-levy--payment-failed",
-      "title": "Payment Failed",
+      "title": "GovPay Payment",
       "projector": "MARKDOWN",
       "dataKey": "payment",
       "visibleWhen": {
@@ -88,6 +88,24 @@
         ]
       }
     },
+    "payment_method_change": {
+      "templateId": "sltb-pay-levy--change-method-form",
+      "title": "Wrong payment method?",
+      "projector": "FORM",
+      "dataKey": "change_method",
+      "visibleWhen": {
+        "states": [
+          "PENDING_PAYMENT"
+        ]
+      },
+      "handles": [
+        {
+          "command": "cancel",
+          "label": "Change Payment Method",
+          "element": "secondary_action"
+        }
+      ]
+    },
     "payment_success": {
       "templateId": "sltb-pay-levy--success-message",
       "title": "Payment Successful",
@@ -147,7 +165,11 @@
       "actions": []
     },
     "PENDING_PAYMENT": {
-      "actions": []
+      "actions": [
+        {
+          "command": "cancel"
+        }
+      ]
     },
     "COMPLETED": {},
     "PENDING_REPAYMENT": {

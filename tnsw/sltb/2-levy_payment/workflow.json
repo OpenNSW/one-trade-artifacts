@@ -173,7 +173,7 @@
       "id": "e_govpay_failed",
       "source_id": "govpay-result-gateway",
       "target_id": "select-method-task",
-      "condition": "payment.payment_status == 'fail'"
+      "condition": "payment.payment_status in ['cancelled', 'fail']"
     },
     {
       "id": "e-slip-reference",

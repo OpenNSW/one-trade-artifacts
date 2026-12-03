@@ -1,4 +1,4 @@
 {
   "id": "sltb-pay-lab-fee--payment-failed",
-  "template": "{{if eq .payment_status \"fail\"}}### ⚠️ Your GovPay payment did not go through\n\nNo fee has been taken. Choose a payment method below and pay the Lab Test Fee again.{{end}}"
+  "template": "{{if eq .payment_status \"fail\"}}### ⚠️ Your GovPay payment did not go through\n\nNo fee has been taken. Choose a payment method below and pay the Lab Test Fee again.{{else if eq .payment_status \"cancelled\"}}### You changed the payment method\n\nThe earlier GovPay reference no longer works, so do not pay it. Choose a payment method below and pay the Lab Test Fee.{{end}}"
 }
