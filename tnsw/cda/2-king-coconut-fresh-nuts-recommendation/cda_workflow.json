@@ -70,12 +70,14 @@
       "task_template_id": "cda-kcfn-upload-docs-flow",
       "lane": "Trader/CHA",
       "input_mapping": {
-        "cda_kcfn.recommendation_letter_file": "recommendation_letter_file"
+        "cda_kcfn.recommendation_letter_file": "recommendation_letter_file",
+        "cda_kcfn.userform.nut_type?": "nut_type"
       },
       "output_mapping": {
         "uploadform.commercial_invoice": "cda_kcfn.commercial_invoice",
         "uploadform.packing_list": "cda_kcfn.packing_list",
         "uploadform.additional_documents?": "cda_kcfn.additional_documents",
+        "uploadform.phytosanitary_certificate_application?": "cda_kcfn.phytosanitary_certificate_application",
         "reviewerform.asycuda_approval_confirmed": "cda_kcfn.asycuda_approval_confirmed"
       }
     },
