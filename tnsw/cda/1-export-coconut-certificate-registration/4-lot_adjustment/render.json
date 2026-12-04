@@ -108,6 +108,24 @@
         ]
       }
     },
+    "payment_method_change": {
+      "templateId": "cda-lot-adjustment--change-method-form",
+      "title": "Wrong payment method?",
+      "projector": "FORM",
+      "dataKey": "change_method",
+      "visibleWhen": {
+        "states": [
+          "PENDING_PAYMENT"
+        ]
+      },
+      "handles": [
+        {
+          "command": "cancel",
+          "label": "Change Payment Method",
+          "element": "secondary_action"
+        }
+      ]
+    },
     "completed_message": {
       "templateId": "cda-lot-adjustment-trader--completed",
       "title": "Alteration of Bag Details Complete",
@@ -196,7 +214,11 @@
       ]
     },
     "PENDING_PAYMENT": {
-      "actions": []
+      "actions": [
+        {
+          "command": "cancel"
+        }
+      ]
     },
     "PENDING_SLIP_UPLOAD": {
       "actions": [

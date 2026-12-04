@@ -36,6 +36,24 @@
         ]
       }
     },
+    "payment_method_change": {
+      "templateId": "cda-pay-app-fee--change-method-form",
+      "title": "Wrong payment method?",
+      "projector": "FORM",
+      "dataKey": "change_method",
+      "visibleWhen": {
+        "states": [
+          "PENDING_PAYMENT"
+        ]
+      },
+      "handles": [
+        {
+          "command": "cancel",
+          "label": "Change Payment Method",
+          "element": "secondary_action"
+        }
+      ]
+    },
     "payment_success": {
       "templateId": "cda-pay-app-fee--success-message",
       "title": "Payment Successful",
@@ -124,7 +142,11 @@
       ]
     },
     "PENDING_PAYMENT": {
-      "actions": []
+      "actions": [
+        {
+          "command": "cancel"
+        }
+      ]
     },
     "PENDING_SLIP_UPLOAD": {
       "actions": [

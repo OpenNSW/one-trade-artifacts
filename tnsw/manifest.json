@@ -2221,6 +2221,12 @@
       "path": "cda/1-export-coconut-certificate-registration/2-payment_app_fee/select_method_jsonform.json"
     },
     {
+      "id": "cda-pay-app-fee--change-method-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "cda/1-export-coconut-certificate-registration/2-payment_app_fee/change_method_jsonform.json"
+    },
+    {
       "id": "cda-pay-app-fee--success-message",
       "kind": "generic_template",
       "version": "",
@@ -2441,6 +2447,12 @@
       "kind": "generic_template",
       "version": "",
       "path": "cda/1-export-coconut-certificate-registration/4-lot_adjustment/select_method_jsonform.json"
+    },
+    {
+      "id": "cda-lot-adjustment--change-method-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "cda/1-export-coconut-certificate-registration/4-lot_adjustment/change_method_jsonform.json"
     },
     {
       "id": "cda-lot-adjustment--select-method",
@@ -2735,6 +2747,12 @@
       "kind": "generic_template",
       "version": "",
       "path": "cda/2-king-coconut-fresh-nuts-recommendation/2-payment/select_method_jsonform.json"
+    },
+    {
+      "id": "cda-kcfn-payment--change-method-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "cda/2-king-coconut-fresh-nuts-recommendation/2-payment/change_method_jsonform.json"
     },
     {
       "id": "cda-kcfn-payment--payment-details-markdown",
