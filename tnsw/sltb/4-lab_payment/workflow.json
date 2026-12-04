@@ -203,7 +203,7 @@
       "id": "e_govpay_failed",
       "source_id": "govpay_result_split",
       "target_id": "select_method_task",
-      "condition": "payment_status == 'fail'"
+      "condition": "payment_status in ['cancelled', 'fail']"
     },
     {
       "id": "e_paid_at_office",

@@ -9,7 +9,7 @@
   "sections": {
     "payment_failed": {
       "templateId": "sltb-pay-lab-fee--payment-failed",
-      "title": "Payment Failed",
+      "title": "GovPay Payment",
       "projector": "MARKDOWN",
       "visibleWhen": {
         "states": [
@@ -46,6 +46,24 @@
           "PENDING_PAYMENT"
         ]
       }
+    },
+    "payment_method_change": {
+      "templateId": "sltb-pay-lab-fee--change-method-form",
+      "title": "Wrong payment method?",
+      "projector": "FORM",
+      "dataKey": "change_method",
+      "visibleWhen": {
+        "states": [
+          "PENDING_PAYMENT"
+        ]
+      },
+      "handles": [
+        {
+          "command": "cancel",
+          "label": "Change Payment Method",
+          "element": "secondary_action"
+        }
+      ]
     },
     "payment_success": {
       "templateId": "sltb-pay-lab-fee--success-message",
@@ -135,7 +153,11 @@
       ]
     },
     "PENDING_PAYMENT": {
-      "actions": []
+      "actions": [
+        {
+          "command": "cancel"
+        }
+      ]
     },
     "PENDING_SLIP_UPLOAD": {
       "actions": [

@@ -3541,6 +3541,12 @@
       "path": "sltb/2-levy_payment/select_method_jsonform.json"
     },
     {
+      "id": "sltb-pay-levy--change-method-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "sltb/2-levy_payment/change_method_jsonform.json"
+    },
+    {
       "id": "sltb-pay-levy--payment",
       "kind": "subtask_template",
       "version": "",
@@ -3839,6 +3845,12 @@
       "kind": "generic_template",
       "version": "",
       "path": "sltb/4-lab_payment/select_method_jsonform.json"
+    },
+    {
+      "id": "sltb-pay-lab-fee--change-method-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "sltb/4-lab_payment/change_method_jsonform.json"
     },
     {
       "id": "sltb-pay-lab-fee--payment",
