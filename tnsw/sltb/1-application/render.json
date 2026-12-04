@@ -66,7 +66,10 @@
         {
           "command": "verify",
           "label": "Verify CusDec",
-          "element": "secondary_action"
+          "element": "secondary_action",
+          "pre_confirm": {
+            "skip": true
+          }
         },
         {
           "command": "submit",
