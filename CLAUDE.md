@@ -93,8 +93,9 @@ What it looks like (as in `cda/`):
   form several tasks share is kept in one task's folder and listed once; the others use
   it by id.
 - The workflow TNSW starts gets TNSW's input as its `notification` variable, and
-  `taskId` (TNSW's task), `consignmentId` (the case) and `callbackToken` (to call back
-  on), which its first `TASK` node maps.
+  `taskId` (the flow's ID: TNSW's task ID, then `-` and the workflow's id),
+  `consignmentId` (the case) and `callbackToken` (to call back on), which its first
+  `TASK` node maps. Treat `taskId` as opaque: don't parse TNSW's task ID out of it.
 - `<agency>/manifest.json` entries intentionally omit `"loader": "local"`.
 
 Every top-level folder with a `manifest.json` is a bundle. Releasing and deploying are
