@@ -98,6 +98,12 @@
       }
     },
     {
+      "id": "payment_result_split",
+      "type": "GATEWAY",
+      "gateway_type": "EXCLUSIVE_SPLIT",
+      "name": "Payment Settled?"
+    },
+    {
       "id": "method_join",
       "type": "GATEWAY",
       "gateway_type": "EXCLUSIVE_JOIN",
@@ -189,7 +195,19 @@
     {
       "id": "e3",
       "source_id": "pay_treatment_task",
-      "target_id": "method_join"
+      "target_id": "payment_result_split"
+    },
+    {
+      "id": "e_paid",
+      "source_id": "payment_result_split",
+      "target_id": "method_join",
+      "condition": "payment_status == 'success'"
+    },
+    {
+      "id": "e_pay_cancelled",
+      "source_id": "payment_result_split",
+      "target_id": "select_method_task",
+      "condition": "payment_status in ['cancelled', 'fail']"
     }
   ]
 }
