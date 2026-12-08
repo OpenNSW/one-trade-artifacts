@@ -18,6 +18,14 @@
         "example": "https://trader-uploads.example.gov.lk/CDA-KCFN-2026-00123-packing-list.pdf",
         "x-file": { "accept": ".pdf,.jpg,.jpeg,.jfif,.png,.gif,.webp" }
       },
+      "phytosanitary_certificate_application": {
+        "type": "string",
+        "format": "file",
+        "title": "Phytosanitary Certificate Application",
+        "description": "Required for Fresh Nut exports.",
+        "example": "https://trader-uploads.example.gov.lk/CDA-KCFN-2026-00123-phytosanitary-certificate-application.pdf",
+        "x-file": { "accept": ".pdf,.jpg,.jpeg,.jfif,.png,.gif,.webp" }
+      },
       "additional_documents": {
         "type": "array",
         "title": "Additional Documents",
@@ -40,6 +48,19 @@
     "required": [
       "commercial_invoice",
       "packing_list"
+    ],
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "nut_type": { "const": "00001" }
+          },
+          "required": ["nut_type"]
+        },
+        "then": {
+          "required": ["phytosanitary_certificate_application"]
+        }
+      }
     ]
   },
   "uiSchema": {
@@ -52,6 +73,17 @@
       {
         "type": "Control",
         "scope": "#/properties/packing_list"
+      },
+      {
+        "type": "Control",
+        "scope": "#/properties/phytosanitary_certificate_application",
+        "rule": {
+          "effect": "SHOW",
+          "condition": {
+            "scope": "#/properties/nut_type",
+            "schema": { "const": "00001" }
+          }
+        }
       },
       {
         "type": "Control",

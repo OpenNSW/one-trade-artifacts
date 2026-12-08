@@ -6,6 +6,7 @@
     "submission.additional_documents[*]",
     "submission.commercial_invoice",
     "submission.packing_list",
+    "submission.phytosanitary_certificate_application",
     "submission.recommendation_letter_file[*]"
   ],
   "sections": {
