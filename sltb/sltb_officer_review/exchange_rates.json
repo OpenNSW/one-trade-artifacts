@@ -1,0 +1,5 @@
+{
+  "id": "sltb-officer-review--exchange-rates",
+  "task_type": "CUSDEC_EXCHANGE_RATES",
+  "output_namespace": "rates"
+}

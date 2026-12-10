@@ -37,6 +37,12 @@
       "path": "sltb_officer_review/officer_review.json"
     },
     {
+      "id": "sltb-officer-review--exchange-rates",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "sltb_officer_review/exchange_rates.json"
+    },
+    {
       "id": "sltb-officer-review--request-info",
       "kind": "subtask_template",
       "version": "",
