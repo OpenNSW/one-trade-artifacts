@@ -1019,8 +1019,13 @@
                     },
                     {
                       "to": "Valuation_item.Statistical_value",
-                      "formula": "0",
-                      "as": "number"
+                      "inputs": {
+                        "amount": "valuation.invoiceAmount.amount",
+                        "exchange_rate": "valuation.invoiceAmount.exchangeRate"
+                      },
+                      "formula": "ROUND(amount * exchange_rate, 2)",
+                      "as": "number",
+                      "default": 0
                     },
                     {
                       "to": "Valuation_item.Item_Invoice.Amount_national_currency",
