@@ -75,8 +75,29 @@
         {
           "command": "submit"
         }
-      ]
+      ],
+      "order": {
+        "$ref": "#/layouts/1"
+      }
     },
-    "COMPLETED": {}
+    "QUEUED_EXTERNALLY": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "COMPLETED": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    }
+  },
+  "layouts": {
+    "1": [
+      "instructions",
+      "status_message",
+      "status_awaiting",
+      "review_history",
+      "user_input"
+    ]
   }
 }

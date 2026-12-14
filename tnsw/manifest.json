@@ -3421,6 +3421,12 @@
       "path": "customs/6-create_boat_note/changes_requested_jsonform.json"
     },
     {
+      "id": "customs-boat-note--previous-feedback",
+      "kind": "generic_template",
+      "version": "",
+      "path": "customs/6-create_boat_note/previous_feedback_jsonform.json"
+    },
+    {
       "id": "customs-boat-note-approval",
       "kind": "subtask_template",
       "version": "",

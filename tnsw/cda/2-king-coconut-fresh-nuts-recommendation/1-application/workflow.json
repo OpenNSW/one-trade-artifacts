@@ -62,6 +62,7 @@
       "type": "TASK",
       "task_template_id": "cda-kcfn-inspection--officer-review",
       "input_mapping": {
+        "reviewerform?": "reviewerform",
         "reviewerform.rejection_reason?": "rejection_reason",
         "userform?": "userform",
         "userform": "submission",

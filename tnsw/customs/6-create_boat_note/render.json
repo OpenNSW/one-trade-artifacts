@@ -42,6 +42,18 @@
         ]
       }
     },
+    "review_history": {
+      "templateId": "customs-boat-note--previous-feedback",
+      "title": "Review History",
+      "projector": "MARKDOWN",
+      "dataKey": "boat_note_approval",
+      "visibleWhen": {
+        "states": [
+          "QUEUED_EXTERNALLY"
+        ],
+        "requireDataKey": "boat_note_approval"
+      }
+    },
     "user_form": {
       "templateId": "customs-boat-note--user-form",
       "title": "Boat Note Details",
@@ -70,7 +82,29 @@
         {
           "command": "save_as_draft"
         }
-      ]
+      ],
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "QUEUED_EXTERNALLY": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "COMPLETED": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
     }
+  },
+  "layouts": {
+    "1": [
+      "changes_requested",
+      "status_message",
+      "completed_message",
+      "review_history",
+      "user_form"
+    ]
   }
 }

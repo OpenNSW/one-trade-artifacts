@@ -23,6 +23,7 @@
       "type": "TASK",
       "task_template_id": "fcau-warehouse-scheduling--officer-review",
       "input_mapping": {
+        "officer_review?": "officer_review",
         "scheduling?": "scheduling",
         "traderinput?": "traderinput",
         "traderinput.warehouse_location": "submission.warehouse_location",
