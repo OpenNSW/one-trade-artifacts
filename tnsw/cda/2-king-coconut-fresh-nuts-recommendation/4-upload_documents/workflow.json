@@ -11,12 +11,15 @@
       "type": "TASK",
       "task_template_id": "cda-kcfn-upload-docs--user-input",
       "input_mapping": {
-        "reviewerform?": "reviewerform"
+        "reviewerform?": "reviewerform",
+        "nut_type?": "uploadform.nut_type"
       },
       "output_mapping": {
         "commercial_invoice": "uploadform.commercial_invoice",
         "packing_list": "uploadform.packing_list",
-        "additional_documents?": "uploadform.additional_documents"
+        "additional_documents?": "uploadform.additional_documents",
+        "phytosanitary_certificate_application?": "uploadform.phytosanitary_certificate_application",
+        "nut_type?": "uploadform.nut_type"
       }
     },
     {
