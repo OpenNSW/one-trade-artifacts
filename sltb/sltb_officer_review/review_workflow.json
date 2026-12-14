@@ -14,7 +14,8 @@
         "submission.cusdec_draft?": "cusdec_draft"
       },
       "output_mapping": {
-        "rates.cusdec_draft?": "submission.cusdec_draft"
+        "rates.cusdec_draft?": "submission.cusdec_draft",
+        "rates.cusdec_draft.exchangeRates.warnings?!": "exchange_rate_warnings"
       }
     },
     {
@@ -24,7 +25,8 @@
       "input_mapping": {
         "submission?": "submission",
         "submission.blendsheet_data?": "reviewform.blendsheet_data",
-        "reviewform.feedback?": "previous_feedback"
+        "reviewform.feedback?": "previous_feedback",
+        "exchange_rate_warnings?": "exchange_rate_warnings"
       },
       "output_mapping": {
         "review_outcome": "reviewform.review_outcome",

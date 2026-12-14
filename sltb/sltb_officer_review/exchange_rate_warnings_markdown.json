@@ -1,0 +1,4 @@
+{
+  "id": "sltb-officer-review--exchange-rate-warnings",
+  "template": "{{range .}}- {{.}}\n{{end}}"
+}

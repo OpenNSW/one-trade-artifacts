@@ -55,6 +55,12 @@
       "path": "sltb_officer_review/previous_review_markdown.json"
     },
     {
+      "id": "sltb-officer-review--exchange-rate-warnings",
+      "kind": "generic_template",
+      "version": "",
+      "path": "sltb_officer_review/exchange_rate_warnings_markdown.json"
+    },
+    {
       "id": "sltb-officer-review--awaiting-resubmission",
       "kind": "generic_template",
       "version": "",

@@ -7,6 +7,18 @@
     "cusdec_draft.supportingDocuments.scannedDocuments[*].fileBase64"
   ],
   "sections": {
+    "exchange_rate_warnings": {
+      "templateId": "sltb-officer-review--exchange-rate-warnings",
+      "title": "Exchange Rate Warnings",
+      "projector": "MARKDOWN",
+      "dataKey": "exchange_rate_warnings",
+      "visibleWhen": {
+        "states": [
+          "PENDING_USER"
+        ],
+        "requireDataKey": "exchange_rate_warnings"
+      }
+    },
     "previous_review": {
       "templateId": "sltb-officer-review--previous-review",
       "title": "Previous Review",
@@ -62,13 +74,24 @@
       }
     }
   },
+  "layouts": {
+    "review": [
+      "previous_review",
+      "review_form",
+      "exchange_rate_warnings",
+      "submission_view"
+    ]
+  },
   "states": {
     "PENDING_USER": {
       "actions": [
         {
           "command": "submit"
         }
-      ]
+      ],
+      "order": {
+        "$ref": "#/layouts/review"
+      }
     }
   }
 }
