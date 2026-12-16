@@ -117,24 +117,6 @@
         ],
         "requireDataKey": "selected_payment_method"
       }
-    },
-    "payment_method_change": {
-      "templateId": "fcau-pay-app-fee--change-method-form",
-      "title": "Wrong payment method?",
-      "projector": "FORM",
-      "dataKey": "change_method",
-      "visibleWhen": {
-        "states": [
-          "PENDING_PAYMENT"
-        ]
-      },
-      "handles": [
-        {
-          "command": "cancel",
-          "label": "Change Payment Method",
-          "element": "secondary_action"
-        }
-      ]
     }
   },
   "states": {
@@ -146,11 +128,7 @@
       ]
     },
     "PENDING_PAYMENT": {
-      "actions": [
-        {
-          "command": "cancel"
-        }
-      ]
+      "actions": []
     },
     "PENDING_SLIP_UPLOAD": {
       "actions": [
