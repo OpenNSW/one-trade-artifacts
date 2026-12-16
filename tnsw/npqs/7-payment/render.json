@@ -18,24 +18,6 @@
         ]
       }
     },
-    "payment_method_change": {
-      "templateId": "npqs-pay-certificate-fee--change-method-form",
-      "title": "Wrong payment method?",
-      "projector": "FORM",
-      "dataKey": "change_method",
-      "visibleWhen": {
-        "states": [
-          "PENDING_PAYMENT"
-        ]
-      },
-      "handles": [
-        {
-          "command": "cancel",
-          "label": "Change Payment Method",
-          "element": "secondary_action"
-        }
-      ]
-    },
     "select_method": {
       "templateId": "npqs-pay-certificate-fee--select-method-form",
       "title": "Select Payment Method",
@@ -143,11 +125,7 @@
       ]
     },
     "PENDING_PAYMENT": {
-      "actions": [
-        {
-          "command": "cancel"
-        }
-      ]
+      "actions": []
     },
     "PENDING_SLIP_UPLOAD": {
       "actions": [
