@@ -24,7 +24,7 @@
           "element": "primary_action",
           "pre_confirm": {
             "title": "Proceed with this payment method?",
-            "description": "The next screen shows the amount and how to pay it. You can change the method later, but a payment reference already issued will stop working."
+            "description": "The next screen shows the amount and how to pay it."
           }
         }
       ]
