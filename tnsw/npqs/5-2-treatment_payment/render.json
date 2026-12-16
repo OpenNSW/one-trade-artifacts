@@ -36,24 +36,6 @@
         ]
       }
     },
-    "payment_method_change": {
-      "templateId": "npqs-pay-for-treatment--change-method-form",
-      "title": "Wrong payment method?",
-      "projector": "FORM",
-      "dataKey": "change_method",
-      "visibleWhen": {
-        "states": [
-          "PENDING_PAYMENT"
-        ]
-      },
-      "handles": [
-        {
-          "command": "cancel",
-          "label": "Change Payment Method",
-          "element": "secondary_action"
-        }
-      ]
-    },
     "payment_success": {
       "templateId": "npqs-pay-for-treatment--success-message",
       "title": "Payment Successful",
@@ -143,11 +125,7 @@
       ]
     },
     "PENDING_PAYMENT": {
-      "actions": [
-        {
-          "command": "cancel"
-        }
-      ]
+      "actions": []
     },
     "PENDING_SLIP_UPLOAD": {
       "actions": [
