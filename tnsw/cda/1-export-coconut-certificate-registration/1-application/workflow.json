@@ -51,6 +51,7 @@
       "type": "TASK",
       "task_template_id": "cda-apply-coconut-cert--officer-verification",
       "input_mapping": {
+        "verificationform?": "verificationform",
         "rejection_reason?": "rejection_reason",
         "userform?": "userform",
         "userform": "submission",

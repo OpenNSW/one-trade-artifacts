@@ -1,0 +1,4 @@
+{
+  "id": "customs-boat-note--previous-feedback",
+  "template": "{{if .remarks}}\n### Review History\n\nComments from the previous review round. Your latest submission is now with the Export Facilitation Center (EFC).\n\n> **Officer Remarks**: {{.remarks}}\n{{end}}"
+}

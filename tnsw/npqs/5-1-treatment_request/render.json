@@ -65,7 +65,29 @@
         {
           "command": "submit"
         }
-      ]
+      ],
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "QUEUED_EXTERNALLY": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "COMPLETED": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
     }
+  },
+  "layouts": {
+    "1": [
+      "assessment_outcome",
+      "status_awaiting",
+      "review_history",
+      "items_summary",
+      "submission_form"
+    ]
   }
 }

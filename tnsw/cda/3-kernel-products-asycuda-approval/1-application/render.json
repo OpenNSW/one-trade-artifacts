@@ -76,7 +76,29 @@
         {
           "command": "save_as_draft"
         }
-      ]
+      ],
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "QUEUED_EXTERNALLY": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "COMPLETED": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
     }
+  },
+  "layouts": {
+    "1": [
+      "approved_message",
+      "status_message",
+      "feedback",
+      "review_history",
+      "user_form"
+    ]
   }
 }

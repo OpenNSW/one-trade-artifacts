@@ -81,6 +81,8 @@
       "type": "TASK",
       "task_template_id": "customs-boat-note-approval",
       "input_mapping": {
+        "boat_note_approval.approval_status?": "boat_note_approval.approval_status",
+        "boat_note_approval.remarks?": "boat_note_approval.remarks",
         "userform?": "userform",
         "userform": "submission",
         "boat_note_document_key": "submission.boat_note_document_key",
