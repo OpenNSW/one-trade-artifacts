@@ -7,13 +7,26 @@
       "type": "START"
     },
     {
+      "id": "exchange_rates",
+      "type": "TASK",
+      "task_template_id": "sltb-officer-review--exchange-rates",
+      "input_mapping": {
+        "submission.cusdec_draft?": "cusdec_draft"
+      },
+      "output_mapping": {
+        "rates.cusdec_draft?": "submission.cusdec_draft",
+        "rates.cusdec_draft.exchangeRates.warnings?!": "exchange_rate_warnings"
+      }
+    },
+    {
       "id": "userform",
       "type": "TASK",
       "task_template_id": "sltb-officer-review--officer-review",
       "input_mapping": {
         "submission?": "submission",
         "submission.blendsheet_data?": "reviewform.blendsheet_data",
-        "reviewform.feedback?": "previous_feedback"
+        "reviewform.feedback?": "previous_feedback",
+        "exchange_rate_warnings?": "exchange_rate_warnings"
       },
       "output_mapping": {
         "review_outcome": "reviewform.review_outcome",
@@ -65,6 +78,11 @@
     {
       "id": "e1",
       "source_id": "start",
+      "target_id": "exchange_rates"
+    },
+    {
+      "id": "e1b",
+      "source_id": "exchange_rates",
       "target_id": "userform"
     },
     {
@@ -81,7 +99,7 @@
     {
       "id": "e_resubmitted",
       "source_id": "request_info",
-      "target_id": "userform"
+      "target_id": "exchange_rates"
     },
     {
       "id": "e_decided",
