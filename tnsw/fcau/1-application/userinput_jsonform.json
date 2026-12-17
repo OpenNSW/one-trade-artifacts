@@ -102,7 +102,7 @@
           "properties": {
             "id": {
               "type": "string",
-              "title": "Item ID",
+              "title": "Item Identifier",
               "description": "Generated for you as each item is added.",
               "example": "item-1",
               "x-template": {
@@ -356,7 +356,7 @@
                 ]
               },
               "display": "cards",
-              "summary": "{id} · {description_of_food}",
+              "summary": "{description_of_food}",
               "summaryDetail": "{package_type} · {batch_codes} · {total_weight} kg"
             }
           }
