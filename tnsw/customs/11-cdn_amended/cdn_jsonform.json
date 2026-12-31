@@ -136,14 +136,12 @@
       "placeOfLoading": {
         "type": "string",
         "title": "Port of Loading",
-        "readOnly": true,
-        "description": "UNLOCTAB."
+        "readOnly": true
       },
       "placeOfDischarge": {
         "type": "string",
         "title": "Port of Discharge",
-        "readOnly": true,
-        "description": "UNLOCTAB."
+        "readOnly": true
       },
       "slpa": {
         "type": "string",
