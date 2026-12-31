@@ -227,7 +227,7 @@
           "placeOfDischarge": {
             "type": "string",
             "title": "5. Port of Discharge",
-            "description": "Enter the port name. It is printed on the CDN as entered.",
+            "description": "Enter the port name, not the code. It is printed on the CDN as entered.",
             "example": "HAMBURG"
           },
           "slpa": {
@@ -239,7 +239,7 @@
           "placeOfLoading": {
             "type": "string",
             "title": "6. Port of Loading",
-            "description": "Enter the port name. It is printed on the CDN as entered.",
+            "description": "Enter the port name, not the code. It is printed on the CDN as entered.",
             "example": "COLOMBO"
           },
           "lorryRegNo": {
