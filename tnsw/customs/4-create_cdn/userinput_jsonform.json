@@ -227,16 +227,8 @@
           "placeOfDischarge": {
             "type": "string",
             "title": "5. Port of Discharge",
-            "description": "UNLOCTAB, 5 characters.",
-            "x-search": {
-              "service": "static-data",
-              "mode": "large-paginated-list",
-              "displayTemplate": "{name} ({id})",
-              "params": {
-                "id": "customs-cusdec--port-of-entry-and-discharge"
-              }
-            },
-            "example": "DEHAM"
+            "description": "Enter the port name. It is printed on the CDN as entered.",
+            "example": "HAMBURG"
           },
           "slpa": {
             "type": "string",
@@ -247,16 +239,8 @@
           "placeOfLoading": {
             "type": "string",
             "title": "6. Port of Loading",
-            "description": "UNLOCTAB, 5 characters.",
-            "x-search": {
-              "service": "static-data",
-              "mode": "large-paginated-list",
-              "displayTemplate": "{name} ({id})",
-              "params": {
-                "id": "customs-cusdec--port-of-entry-and-discharge"
-              }
-            },
-            "example": "LKCMB"
+            "description": "Enter the port name. It is printed on the CDN as entered.",
+            "example": "COLOMBO"
           },
           "lorryRegNo": {
             "type": "string",

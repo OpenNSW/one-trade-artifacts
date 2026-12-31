@@ -34,8 +34,7 @@
         "declaration.baseGeneralSegment.importer.name?": "prefill.consignee.name",
         "declaration.baseGeneralSegment.importer.address?": "prefill.consignee.address",
         "declaration.baseGeneralSegment.importer.countryCode?": "prefill.consignee.countryCode",
-        "declaration.generalSegment.transportVesselName?": "prefill.transport.vessel",
-        "declaration.generalSegment.placeOfDischarge?": "prefill.transport.placeOfDischarge"
+        "declaration.generalSegment.transportVesselName?": "prefill.transport.vessel"
       },
       "output_mapping": {
         "split_items": "split_items"
